@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Muhammad Fajriansyah Al Amin — Junior Data Scientist &amp; Data Analyst
+    </title>
+    <meta
+      name="description"
+      content="Personal portfolio of Muhammad Fajriansyah Al Amin — Junior Data Scientist & Data Analyst specializing in Python, SQL, Machine Learning, and Data Analytics."
+    />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Muhammad Fajriansyah Al Amin — Junior Data Scientist & Data Analyst"
+    />
+    <meta
+      property="og:description"
+      content="Turning Data Into Insights, Insights Into Impact. Explore data analytics dashboards, machine learning workflows, and verified credentials."
+    />
+
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Compiled Tailwind CSS -->
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+
+    <!-- p5.js (Self-Hosted) & Modular Scripts -->
+    <script src="./assets/js/vendor/p5.min.js" defer></script>
+    <script src="./assets/js/p5-background.js" defer></script>
+    <script src="./assets/js/animations.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+  </head>
+
+  <body id="top" class="bg-bg-main text-text-main font-sans antialiased">
+    <!-- Interactive Signal Field Canvas (Non-blocking) -->
+    <div
+      id="hero-canvas-container"
+      aria-hidden="true"
+      class="fixed inset-0 pointer-events-none z-0"
+    ></div>
+
+    <!-- ==================== A. STICKY NAVIGATION ==================== -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-50 border-b border-border-subtle/80 bg-bg-main/85 backdrop-blur-md transition-shadow duration-200"
+    >
+      <nav
+        aria-label="Primary Navigation"
+        class="section-container flex h-16 items-center justify-between"
+      >
+        <!-- Minimalist Monogram Logo -->
+        <a
+          href="#top"
+          class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-text-main group"
+          aria-label="Muhammad Fajriansyah Home"
+        >
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-primary/25 border border-accent-secondary/60 font-mono text-sm font-medium text-text-main transition-colors group-hover:bg-accent-primary"
+          >
+            MF
+          </span>
+          <span
+            class="hidden sm:inline text-sm font-medium text-text-secondary group-hover:text-text-main transition-colors"
+          >
+            Fajriansyah
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-text-secondary"
+        >
+          <li>
+            <a
+              href="#about"
+              data-nav-link
+              class="nav-link hover:text-text-main transition-colors py-1"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#skills"
+              data-nav-link
+              class="nav-link hover:text-text-main transition-colors py-1"
+              >Skills</a
+            >
+          </li>
+          <li>
+            <a
+              href="#projects"
+              data-nav-link
+              class="nav-link hover:text-text-main transition-colors py-1"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a
+              href="#experience"
+              data-nav-link
+              class="nav-link hover:text-text-main transition-colors py-1"
+              >Experience</a
+            >
+          </li>
+          <li>
+            <a
+              href="#certificates"
+              data-nav-link
+              class="nav-link hover:text-text-main transition-colors py-1"
+              >Certificates</a
+            >
+          </li>
+          <li>
+            <a
+              href="#contact"
+              data-nav-link
+              class="inline-flex items-center rounded-lg border border-accent-secondary/60 bg-accent-primary/20 px-3.5 py-1.5 text-text-main hover:bg-accent-primary transition-colors"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-bg-card text-text-main hover:border-accent-secondary transition-colors"
+        >
+          <svg
+            id="icon-menu-open"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <svg
+            id="icon-menu-close"
+            class="hidden h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Reading Progress Bar -->
+      <div
+        id="scroll-progress"
+        aria-hidden="true"
+        class="h-[2px] w-full origin-left scale-x-0 bg-accent-secondary transition-transform duration-75"
+      ></div>
+
+      <!-- Mobile Drawer Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-border-subtle bg-bg-secondary/95 backdrop-blur-md"
+      >
+        <ul
+          class="section-container flex flex-col gap-1 py-4 text-sm font-medium text-text-secondary"
+        >
+          <li>
+            <a
+              href="#about"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 hover:bg-bg-card hover:text-text-main transition-colors"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#skills"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 hover:bg-bg-card hover:text-text-main transition-colors"
+              >Skills</a
+            >
+          </li>
+          <li>
+            <a
+              href="#projects"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 hover:bg-bg-card hover:text-text-main transition-colors"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a
+              href="#experience"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 hover:bg-bg-card hover:text-text-main transition-colors"
+              >Experience</a
+            >
+          </li>
+          <li>
+            <a
+              href="#certificates"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 hover:bg-bg-card hover:text-text-main transition-colors"
+              >Certificates</a
+            >
+          </li>
+          <li class="pt-2">
+            <a
+              href="#contact"
+              class="mobile-nav-link block rounded-lg bg-accent-primary px-3 py-2.5 text-center font-medium text-text-main hover:bg-accent-secondary transition-colors"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+      <!-- ==================== B. HERO SECTION ==================== -->
+      <section id="hero" class="py-14 sm:py-22 lg:py-24">
+        <div
+          class="section-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+        >
+          <!-- Left Column: Identity & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-2.5 hero-animate" style="--hero-delay: 40ms">
+              <p
+                class="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-accent-secondary"
+              >
+                Junior Data Scientist &amp; Data Analyst
+              </p>
+              <h1
+                class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.1] tracking-tight text-text-main"
+              >
+                Muhammad Fajriansyah Al Amin
+              </h1>
+            </div>
+
+            <p
+              class="hero-animate font-display text-xl sm:text-2xl font-semibold text-text-main/90"
+              style="--hero-delay: 140ms"
+            >
+              “Turning Data Into Insights, Insights Into Impact.”
+            </p>
+
+            <p
+              class="hero-animate max-w-2xl text-base leading-relaxed text-text-secondary"
+              style="--hero-delay: 230ms"
+            >
+              Computer Education undergraduate at Universitas Mulawarman and
+              Dicoding ASAH 2026 Data Science Specialist participant. Focused on
+              transforming structured datasets into clear analytical dashboards,
+              validated association patterns, and practical decision support.
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div
+              class="hero-animate flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2"
+              style="--hero-delay: 320ms"
+            >
+              <a
+                href="#projects"
+                data-magnetic
+                class="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-accent-primary px-6 py-3 text-sm font-medium text-text-main transition-colors duration-200 hover:bg-accent-secondary"
+              >
+                <span>Explore My Projects</span>
+                <svg
+                  class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="./assets/documents/Muhammad_Fajriansyah_CV_with_Photo_Updated.pdf"
+                download="Muhammad_Fajriansyah_Al_Amin_CV.pdf"
+                data-magnetic
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-border-subtle bg-bg-card px-6 py-3 text-sm font-medium text-text-main transition-colors duration-200 hover:border-accent-secondary"
+              >
+                <svg
+                  class="h-4 w-4 text-accent-secondary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+                <span>Download My CV</span>
+              </a>
+            </div>
+
+            <!-- Social Profile Links -->
+            <div
+              class="hero-animate flex items-center gap-5 pt-1 text-sm text-text-secondary"
+              style="--hero-delay: 400ms"
+            >
+              <a
+                href="https://github.com/Muhammad-Fajriansyah-Al-Amin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 hover:text-text-main transition-colors"
+              >
+                <svg
+                  class="h-4 w-4 text-accent-secondary"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <span class="text-border-subtle" aria-hidden="true">/</span>
+
+              <a
+                href="https://www.linkedin.com/in/muhammad-fajriansyah-al-amin-1297b3367/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 hover:text-text-main transition-colors"
+              >
+                <svg
+                  class="h-4 w-4 text-accent-secondary"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Framed Portrait + Interactive Signal Field HUD -->
+          <div
+            class="lg:col-span-5 flex flex-col items-center lg:items-end space-y-4 hero-animate"
+            style="--hero-delay: 180ms"
+          >
+            <div class="relative w-full max-w-[320px] sm:max-w-[340px]">
+              <!-- Architectural Corner Accents -->
+              <div
+                aria-hidden="true"
+                class="absolute -top-2.5 -left-2.5 h-6 w-6 border-t-2 border-l-2 border-accent-secondary"
+              ></div>
+              <div
+                aria-hidden="true"
+                class="absolute -bottom-2.5 -right-2.5 h-6 w-6 border-b-2 border-r-2 border-accent-secondary"
+              ></div>
+
+              <div
+                class="overflow-hidden rounded-xl border border-border-subtle bg-bg-card aspect-[3/4] relative shadow-xl"
+              >
+                <img
+                  id="hero-portrait-img"
+                  src="./assets/images/portrait.jpg"
+                  alt="Formal portrait of Muhammad Fajriansyah Al Amin"
+                  class="h-full w-full object-cover object-[50%_18%] scale-[1.5] origin-[50%_18%] transition-transform duration-500 hover:scale-[1.54]"
+                />
+                <!-- Clean Monogram Fallback Until Portrait Image Is Found -->
+                <div
+                  id="portrait-fallback"
+                  class="hidden h-full w-full flex flex-col items-center justify-center bg-bg-secondary p-6 text-center"
+                >
+                  <div
+                    class="flex h-20 w-20 items-center justify-center rounded-full border border-accent-secondary/60 bg-accent-primary/20 font-display text-2xl font-bold text-text-main mb-4"
+                  >
+                    MF
+                  </div>
+                  <p
+                    class="font-display text-base font-semibold text-text-main"
+                  >
+                    Muhammad Fajriansyah
+                  </p>
+                  <p class="font-mono text-xs text-text-secondary mt-1">
+                    Place photo in assets/images/
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Interactive Signal Field Widget -->
+            <div
+              class="w-full max-w-[320px] sm:max-w-[340px] rounded-xl border border-border-subtle bg-bg-card/90 px-4 py-3 backdrop-blur-sm"
+            >
+              <div
+                class="flex items-center justify-between font-mono text-[11px] text-text-secondary mb-2"
+              >
+                <span>SIGNAL FIELD</span>
+                <span
+                  class="inline-flex items-center gap-1.5 text-accent-secondary"
+                >
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-accent-secondary animate-pulse"
+                  ></span>
+                  LIVE
+                </span>
+              </div>
+
+              <div class="flex items-end justify-between gap-3">
+                <!-- Live Cursor-Reactive Equalizer Bars -->
+                <div class="flex items-end gap-1 h-6" aria-hidden="true">
+                  <span
+                    class="signal-bar w-1 h-3 rounded-sm bg-accent-secondary"
+                  ></span>
+                  <span
+                    class="signal-bar w-1 h-5 rounded-sm bg-text-main"
+                  ></span>
+                  <span
+                    class="signal-bar w-1 h-2.5 rounded-sm bg-accent-secondary"
+                  ></span>
+                  <span
+                    class="signal-bar w-1 h-6 rounded-sm bg-text-main"
+                  ></span>
+                  <span
+                    class="signal-bar w-1 h-3.5 rounded-sm bg-accent-secondary"
+                  ></span>
+                  <span
+                    class="signal-bar w-1 h-4.5 rounded-sm bg-text-main"
+                  ></span>
+                  <span
+                    class="signal-bar w-1 h-2 rounded-sm bg-accent-secondary"
+                  ></span>
+                </div>
+
+                <!-- Interactive Mode Switcher -->
+                <button
+                  id="canvas-mode-toggle"
+                  type="button"
+                  title="Switch interactive canvas visualization mode"
+                  class="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-bg-secondary px-2.5 py-1 font-mono text-[11px] text-text-main hover:border-accent-secondary transition-colors"
+                >
+                  <span class="text-text-secondary">Mode:</span>
+                  <span id="canvas-mode-label" class="text-accent-secondary"
+                    >Wave Grid</span
+                  >
+                </button>
+              </div>
+
+              <div
+                class="mt-2.5 pt-2 border-t border-border-subtle/70 flex items-center justify-between font-mono text-[10px] text-text-secondary"
+              >
+                <span>Move cursor to disturb field</span>
+                <span id="cursor-coords">0.65 X / 0.35 Y</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== C. ABOUT ME ==================== -->
+      <section
+        id="about"
+        class="border-t border-border-subtle/70 bg-bg-secondary/60 py-16 sm:py-24"
+      >
+        <div class="section-container">
+          <div class="mb-10" data-reveal>
+            <span class="section-kicker">About Me</span>
+            <h2 class="section-title">
+              Analytical Mindset Rooted in Computing &amp; Teaching
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+            <div
+              class="lg:col-span-7 space-y-4 text-text-secondary leading-relaxed"
+              data-reveal
+            >
+              <p>
+                I am an undergraduate student in
+                <strong class="font-medium text-text-main"
+                  >Pendidikan Komputer at Universitas Mulawarman</strong
+                >
+                with a focused career direction in Data Science and Data
+                Analytics. My academic foundation combines programming logic,
+                database systems, and structured problem-solving.
+              </p>
+              <p>
+                Through the
+                <strong class="font-medium text-text-main"
+                  >Dicoding ASAH 2026 Data Science Specialist</strong
+                >
+                program (in collaboration with GoTo Group) and hands-on
+                analytical projects, I have worked across the data workflow—from
+                cleaning messy multi-source datasets and conducting exploratory
+                data analysis to building interactive Streamlit dashboards and
+                association rule models.
+              </p>
+              <p>
+                Alongside my studies, serving as a
+                <strong class="font-medium text-text-main"
+                  >Laboratory Teaching Assistant (Asisten Praktikum)</strong
+                >
+                has strengthened my ability to translate complex technical logic
+                into clear, structured explanations—a skill I carry directly
+                into data storytelling and stakeholder reporting.
+              </p>
+            </div>
+
+            <!-- Concise Profile Highlights -->
+            <div class="lg:col-span-5 grid grid-cols-1 gap-4" data-reveal>
+              <div class="surface-card p-5">
+                <p
+                  class="font-mono text-xs uppercase tracking-wider text-accent-secondary"
+                >
+                  Academic Base
+                </p>
+                <p
+                  class="font-display text-base font-semibold text-text-main mt-1"
+                >
+                  Pendidikan Komputer (GPA 3.84 / 4.00)
+                </p>
+                <p class="text-sm text-text-secondary mt-0.5">
+                  Universitas Mulawarman · Samarinda
+                </p>
+              </div>
+
+              <div class="surface-card p-5">
+                <p
+                  class="font-mono text-xs uppercase tracking-wider text-accent-secondary"
+                >
+                  Specialization Track
+                </p>
+                <p
+                  class="font-display text-base font-semibold text-text-main mt-1"
+                >
+                  Data Science Specialist
+                </p>
+                <p class="text-sm text-text-secondary mt-0.5">
+                  Dicoding ASAH 2026 (Dicoding &times; GoTo Group)
+                </p>
+              </div>
+
+              <div class="surface-card p-5">
+                <p
+                  class="font-mono text-xs uppercase tracking-wider text-accent-secondary"
+                >
+                  Teaching Experience
+                </p>
+                <p
+                  class="font-display text-base font-semibold text-text-main mt-1"
+                >
+                  Asisten Praktikum (2025–2026)
+                </p>
+                <p class="text-sm text-text-secondary mt-0.5">
+                  Algorithms, Databases &amp; Data Structures
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== D. SKILLS & TECHNOLOGIES ==================== -->
+      <section
+        id="skills"
+        class="border-t border-border-subtle/70 py-16 sm:py-24"
+      >
+        <div class="section-container">
+          <div class="mb-10" data-reveal>
+            <span class="section-kicker">Skills &amp; Technologies</span>
+            <h2 class="section-title">Technical Toolkit</h2>
+            <p class="mt-2 max-w-2xl text-sm sm:text-base text-text-secondary">
+              Languages, libraries, and workflow tools applied across
+              coursework, laboratory instruction, and data analytics projects.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Programming -->
+            <div class="surface-card p-6" data-reveal>
+              <div class="mb-4">
+                <h3 class="font-display text-lg font-semibold text-text-main">
+                  Programming
+                </h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-badge">
+                  <!-- Python Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M11.9 2C8.3 2 8.6 3.6 8.6 3.6v1.7h3.4v.5H7.2S5 5.5 5 8.8s1.9 3.2 1.9 3.2h1.2v-1.6s-.1-1.9 1.9-1.9h3.3s1.8 0 1.8-1.8V3.9S15.4 2 11.9 2zm-1.8 1.1c.3 0 .6.3.6.6s-.3.6-.6.6-.6-.3-.6-.6.3-.6.6-.6zm2 18.9c3.6 0 3.3-1.6 3.3-1.6v-1.7H12v-.5h4.8s2.2.3 2.2-3-1.9-3.2-1.9-3.2h-1.2v1.6s.1 1.9-1.9 1.9h-3.3s-1.8 0-1.8 1.8v2.8S8.6 22 12.1 22zm1.8-1.1c-.3 0-.6-.3-.6-.6s.3-.6.6-.6.6.3.6.6-.3.6-.6.6z"
+                    />
+                  </svg>
+                  <span>Python</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- SQL Database Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <ellipse cx="12" cy="5" rx="7" ry="3" />
+                    <path d="M5 5v6c0 1.66 3.13 3 7 3s7-1.34 7-3V5" />
+                    <path d="M5 11v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+                  </svg>
+                  <span>SQL</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- JavaScript Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 3h18v18H3V3zm10.2 14.2c0 1.3-.8 2-2 2-.9 0-1.5-.4-1.9-1.1l1.1-.7c.2.4.5.6.9.6.5 0 .8-.2.8-.9v-4.2h1.1v4.3zm2.3.1c.4.6.9.9 1.7.9.7 0 1.2-.3 1.2-.8 0-.6-.5-.8-1.3-1.1l-.4-.2c-1.2-.5-2-1.1-2-2.4 0-1.2.9-2.1 2.3-2.1 1 0 1.7.3 2.2 1.2l-1 .7c-.3-.5-.6-.7-1.2-.7-.5 0-.9.3-.9.7 0 .5.3.7 1.1 1l.4.2c1.4.6 2.2 1.2 2.2 2.5 0 1.4-1.1 2.2-2.6 2.2-1.4 0-2.3-.7-2.8-1.6l1.1-.6z"
+                    />
+                  </svg>
+                  <span>JavaScript</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Data Analysis -->
+            <div class="surface-card p-6" data-reveal>
+              <div class="mb-4">
+                <h3 class="font-display text-lg font-semibold text-text-main">
+                  Data Analysis
+                </h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-badge">
+                  <!-- Pandas Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="4" width="2.2" height="16" rx="0.6" />
+                    <rect x="10.2" y="4" width="2.2" height="5" rx="0.6" />
+                    <rect x="10.2" y="10.5" width="2.2" height="2.2" rx="0.6" />
+                    <rect x="10.2" y="14.2" width="2.2" height="5.8" rx="0.6" />
+                    <rect x="14.4" y="4" width="2.2" height="7.5" rx="0.6" />
+                    <rect x="14.4" y="13" width="2.2" height="2.2" rx="0.6" />
+                    <rect x="14.4" y="16.8" width="2.2" height="3.2" rx="0.6" />
+                    <rect x="18.6" y="4" width="2.2" height="16" rx="0.6" />
+                  </svg>
+                  <span>Pandas</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- NumPy Cube Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" />
+                    <polyline points="4,7.5 12,12 20,7.5" />
+                    <line x1="12" y1="12" x2="12" y2="21" />
+                  </svg>
+                  <span>NumPy</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Microsoft Excel Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="M9 8l6 8M15 8l-6 8" />
+                  </svg>
+                  <span>Microsoft Excel</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- EDA Chart Icon -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 19h16" />
+                    <rect x="6" y="11" width="3" height="6" rx="0.5" />
+                    <rect x="11" y="7" width="3" height="10" rx="0.5" />
+                    <rect x="16" y="9" width="3" height="8" rx="0.5" />
+                  </svg>
+                  <span>Exploratory Data Analysis</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Machine Learning -->
+            <div class="surface-card p-6" data-reveal>
+              <div class="mb-4">
+                <h3 class="font-display text-lg font-semibold text-text-main">
+                  Machine Learning
+                </h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-badge">
+                  <!-- Scikit-learn Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="9.5" cy="13.5" r="5.5" />
+                    <circle cx="16.5" cy="8.5" r="3.5" />
+                    <circle cx="16.5" cy="16.5" r="2" />
+                  </svg>
+                  <span>Scikit-learn</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Model Nodes Icon -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="6" cy="7" r="2" />
+                    <circle cx="6" cy="17" r="2" />
+                    <circle cx="18" cy="12" r="2.5" />
+                    <path d="M8 7.5l7.5 3.8M8 16.5l7.5-3.8" />
+                  </svg>
+                  <span>Supervised &amp; Unsupervised Learning</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Feature Engineering Sliders Icon -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <circle cx="9" cy="7" r="2" fill="currentColor" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <circle cx="15" cy="12" r="2" fill="currentColor" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                    <circle cx="11" cy="17" r="2" fill="currentColor" />
+                  </svg>
+                  <span>Feature Engineering</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Association Graph Icon -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="5" r="2" />
+                    <circle cx="6" cy="18" r="2" />
+                    <circle cx="18" cy="18" r="2" />
+                    <path d="M11 6.8L7 16.2M13 6.8l4 9.4M8 18h8" />
+                  </svg>
+                  <span>Market Basket Analysis (FP-Growth)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Data Visualization -->
+            <div class="surface-card p-6" data-reveal>
+              <div class="mb-4">
+                <h3 class="font-display text-lg font-semibold text-text-main">
+                  Data Visualization
+                </h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-badge">
+                  <!-- Matplotlib Polar Plot Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="8" />
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 12L18 7" />
+                    <path d="M12 12L7 17" />
+                  </svg>
+                  <span>Matplotlib</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Seaborn Wave Distribution Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 16c3 0 4-9 7-9s4 7 6 7 3-4 5-4" />
+                    <path d="M3 19h18" />
+                  </svg>
+                  <span>Seaborn</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Streamlit Crown Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 4l4.2 6.2L21 7.5l-2.5 11H5.5L3 7.5l4.8 2.7L12 4z"
+                    />
+                  </svg>
+                  <span>Streamlit</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Google Sheets Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h9l4 4v14H6V3z" />
+                    <line x1="9" y1="11" x2="16" y2="11" />
+                    <line x1="9" y1="15" x2="16" y2="15" />
+                    <line x1="12" y1="9" x2="12" y2="18" />
+                  </svg>
+                  <span>Google Sheets</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Web Development & Workflow -->
+            <div
+              class="surface-card p-6 sm:col-span-2 lg:col-span-2"
+              data-reveal
+            >
+              <div class="mb-4">
+                <h3 class="font-display text-lg font-semibold text-text-main">
+                  Web Development &amp; Workflow
+                </h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-badge">
+                  <!-- HTML5 Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z" />
+                    <path d="M8.5 8h7l-.3 3.5H9l.3 3.5 2.7.8 2.7-.8.2-2" />
+                  </svg>
+                  <span>HTML5</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- CSS3 Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z" />
+                    <path d="M8 8h8l-.5 4H9.5l.3 3 2.2.7 2.2-.7" />
+                  </svg>
+                  <span>CSS3</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Tailwind CSS Wave Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"
+                    />
+                  </svg>
+                  <span>Tailwind CSS</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Git & GitHub Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Git &amp; GitHub</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Jupyter Notebook Orbit Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 9c2.5-3 11.5-3 14 0" />
+                    <path d="M5 15c2.5 3 11.5 3 14 0" />
+                    <circle cx="17.5" cy="5.5" r="1.3" fill="currentColor" />
+                    <circle cx="6.5" cy="18.5" r="1.3" fill="currentColor" />
+                  </svg>
+                  <span>Jupyter Notebook</span>
+                </span>
+
+                <span class="tech-badge">
+                  <!-- Google Colaboratory Logo -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M10.5 15.5a4.5 4.5 0 1 1 0-7" />
+                    <path d="M13.5 8.5a4.5 4.5 0 1 1 0 7" />
+                  </svg>
+                  <span>Google Colaboratory</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Software & Tools Logo Showcase Bar -->
+          <div
+            class="mt-8 grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-10 gap-3"
+            data-reveal
+            aria-label="Core Software Stack Logos"
+          >
+            <div class="tool-logo-item" title="Python">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M11.9 2C8.3 2 8.6 3.6 8.6 3.6v1.7h3.4v.5H7.2S5 5.5 5 8.8s1.9 3.2 1.9 3.2h1.2v-1.6s-.1-1.9 1.9-1.9h3.3s1.8 0 1.8-1.8V3.9S15.4 2 11.9 2zm-1.8 1.1c.3 0 .6.3.6.6s-.3.6-.6.6-.6-.3-.6-.6.3-.6.6-.6zm2 18.9c3.6 0 3.3-1.6 3.3-1.6v-1.7H12v-.5h4.8s2.2.3 2.2-3-1.9-3.2-1.9-3.2h-1.2v1.6s.1 1.9-1.9 1.9h-3.3s-1.8 0-1.8 1.8v2.8S8.6 22 12.1 22zm1.8-1.1c-.3 0-.6-.3-.6-.6s.3-.6.6-.6.6.3.6.6-.3.6-.6.6z"
+                />
+              </svg>
+              <span class="font-mono text-[11px]">Python</span>
+            </div>
+
+            <div class="tool-logo-item" title="SQL">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <ellipse cx="12" cy="5" rx="7" ry="3" />
+                <path d="M5 5v6c0 1.66 3.13 3 7 3s7-1.34 7-3V5" />
+                <path d="M5 11v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+              </svg>
+              <span class="font-mono text-[11px]">SQL</span>
+            </div>
+
+            <div class="tool-logo-item" title="Pandas">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="2.2" height="16" rx="0.6" />
+                <rect x="10.2" y="4" width="2.2" height="5" rx="0.6" />
+                <rect x="10.2" y="10.5" width="2.2" height="2.2" rx="0.6" />
+                <rect x="10.2" y="14.2" width="2.2" height="5.8" rx="0.6" />
+                <rect x="14.4" y="4" width="2.2" height="7.5" rx="0.6" />
+                <rect x="14.4" y="13" width="2.2" height="2.2" rx="0.6" />
+                <rect x="14.4" y="16.8" width="2.2" height="3.2" rx="0.6" />
+                <rect x="18.6" y="4" width="2.2" height="16" rx="0.6" />
+              </svg>
+              <span class="font-mono text-[11px]">Pandas</span>
+            </div>
+
+            <div class="tool-logo-item" title="NumPy">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" />
+                <polyline points="4,7.5 12,12 20,7.5" />
+                <line x1="12" y1="12" x2="12" y2="21" />
+              </svg>
+              <span class="font-mono text-[11px]">NumPy</span>
+            </div>
+
+            <div class="tool-logo-item" title="Scikit-learn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <circle cx="9.5" cy="13.5" r="5.5" />
+                <circle cx="16.5" cy="8.5" r="3.5" />
+                <circle cx="16.5" cy="16.5" r="2" />
+              </svg>
+              <span class="font-mono text-[11px]">Scikit</span>
+            </div>
+
+            <div class="tool-logo-item" title="Streamlit">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 4l4.2 6.2L21 7.5l-2.5 11H5.5L3 7.5l4.8 2.7L12 4z"
+                />
+              </svg>
+              <span class="font-mono text-[11px]">Streamlit</span>
+            </div>
+
+            <div class="tool-logo-item" title="Jupyter Notebook">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M5 9c2.5-3 11.5-3 14 0" />
+                <path d="M5 15c2.5 3 11.5 3 14 0" />
+                <circle cx="17.5" cy="5.5" r="1.3" fill="currentColor" />
+                <circle cx="6.5" cy="18.5" r="1.3" fill="currentColor" />
+              </svg>
+              <span class="font-mono text-[11px]">Jupyter</span>
+            </div>
+
+            <div class="tool-logo-item" title="Google Colab">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M10.5 15.5a4.5 4.5 0 1 1 0-7" />
+                <path d="M13.5 8.5a4.5 4.5 0 1 1 0 7" />
+              </svg>
+              <span class="font-mono text-[11px]">Colab</span>
+            </div>
+
+            <div class="tool-logo-item" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span class="font-mono text-[11px]">GitHub</span>
+            </div>
+
+            <div class="tool-logo-item" title="Tailwind CSS">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"
+                />
+              </svg>
+              <span class="font-mono text-[11px]">Tailwind</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== E. FEATURED PROJECTS ==================== -->
+      <section
+        id="projects"
+        class="border-t border-border-subtle/70 bg-bg-secondary/60 py-16 sm:py-24"
+      >
+        <div class="section-container">
+          <div class="mb-12" data-reveal>
+            <span class="section-kicker">Featured Projects</span>
+            <h2 class="section-title">
+              Selected Data Science &amp; Analytics Work
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm sm:text-base text-text-secondary">
+              End-to-end analytical workflows and interactive dashboards built
+              on verified datasets and business requirements.
+            </p>
+          </div>
+
+          <div class="space-y-8">
+            <!-- PROJECT 1: Beijing Air Quality Analytics -->
+            <article class="surface-card overflow-hidden" data-reveal>
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Visual Preview Panel -->
+                <div
+                  class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border-subtle bg-bg-main/80 p-6 flex flex-col justify-between"
+                >
+                  <div
+                    class="flex items-center justify-between font-mono text-xs text-text-secondary"
+                  >
+                    <span>STREAMLIT · ENVIRONMENTAL ANALYTICS</span>
+                    <span class="text-accent-secondary">12 STATIONS</span>
+                  </div>
+
+                  <!-- Animated SVG Chart Preview -->
+                  <div
+                    class="my-6 rounded-lg border border-border-subtle bg-bg-card p-4"
+                  >
+                    <div
+                      class="flex items-center justify-between text-xs font-mono text-text-secondary mb-3"
+                    >
+                      <span>PM2.5 Multi-Station Trend (2013–2017)</span>
+                      <span class="text-text-main">µg/m³</span>
+                    </div>
+                    <svg
+                      viewBox="0 0 320 110"
+                      class="w-full h-28"
+                      role="img"
+                      aria-label="PM2.5 trend and station comparison chart preview"
+                    >
+                      <line
+                        x1="16"
+                        y1="20"
+                        x2="304"
+                        y2="20"
+                        stroke="#303030"
+                        stroke-dasharray="3 3"
+                      />
+                      <line
+                        x1="16"
+                        y1="55"
+                        x2="304"
+                        y2="55"
+                        stroke="#303030"
+                        stroke-dasharray="3 3"
+                      />
+                      <line x1="16" y1="90" x2="304" y2="90" stroke="#303030" />
+                      <polyline
+                        class="chart-line-animated"
+                        fill="none"
+                        stroke="#A13D57"
+                        stroke-width="2.5"
+                        points="20,68 55,45 90,62 125,34 160,52 195,28 230,48 265,38 300,56"
+                      />
+                      <circle cx="125" cy="34" r="3.5" fill="#F5F3F0" />
+                      <circle cx="195" cy="28" r="3.5" fill="#F5F3F0" />
+                      <circle cx="265" cy="38" r="3.5" fill="#F5F3F0" />
+                    </svg>
+                    <div
+                      class="mt-2 grid grid-cols-4 gap-2 text-center font-mono text-[11px]"
+                    >
+                      <div
+                        class="rounded bg-bg-secondary py-1 text-text-secondary"
+                      >
+                        0–25
+                      </div>
+                      <div
+                        class="rounded bg-bg-secondary py-1 text-text-secondary"
+                      >
+                        &gt;25–50
+                      </div>
+                      <div
+                        class="rounded bg-bg-secondary py-1 text-text-secondary"
+                      >
+                        &gt;50–100
+                      </div>
+                      <div
+                        class="rounded bg-accent-primary/40 py-1 text-text-main"
+                      >
+                        &gt;100
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">Streamlit</span>
+                    <span class="tech-badge">Matplotlib</span>
+                    <span class="tech-badge">Seaborn</span>
+                  </div>
+                </div>
+
+                <!-- Project Narrative & Links -->
+                <div
+                  class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6"
+                >
+                  <div class="space-y-4">
+                    <div>
+                      <span
+                        class="font-mono text-xs uppercase tracking-wider text-accent-secondary"
+                      >
+                        Data Analytics &amp; Interactive Dashboard
+                      </span>
+                      <h3
+                        class="font-display text-2xl font-bold text-text-main mt-1"
+                      >
+                        Beijing Air Quality Analytics
+                      </h3>
+                    </div>
+
+                    <div
+                      class="space-y-2 text-sm text-text-secondary leading-relaxed"
+                    >
+                      <p>
+                        <strong class="font-medium text-text-main"
+                          >Problem &amp; Objective:</strong
+                        >
+                        Multi-station environmental records across 12 Beijing
+                        monitoring sites (March 1, 2013 – February 28, 2017)
+                        require structured aggregation and completeness auditing
+                        to compare PM2.5 exposure trends across locations and
+                        seasons.
+                      </p>
+                      <p>
+                        <strong class="font-medium text-text-main"
+                          >Methodology &amp; Features:</strong
+                        >
+                        Merged 12 source CSV datasets with unified timestamp
+                        indexing, excluded null PM2.5 readings from
+                        concentration averages while tracking data completeness
+                        separately, and deployed an interactive Streamlit
+                        dashboard supporting date/station filtering, annual and
+                        monthly trends, highest–lowest station spread rankings,
+                        and exploratory PM2.5 concentration binning.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex flex-wrap items-center gap-3 pt-2 border-t border-border-subtle/70"
+                  >
+                    <a
+                      href="https://github.com/muhfajrigs-glitch/beijing-air-quality-analytics"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-4 py-2 text-sm font-medium text-text-main hover:border-accent-secondary transition-colors"
+                    >
+                      <span>GitHub Repository</span>
+                    </a>
+
+                    <a
+                      href="https://beijing-air-quality-analyticsgit-nsddpcnv3jcydewphplvdq.streamlit.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-accent-primary px-4 py-2 text-sm font-medium text-text-main hover:bg-accent-secondary transition-colors"
+                    >
+                      <span>Live Dashboard</span>
+                      <svg
+                        class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 2: KriyaTrack — Dicoding ASAH Capstone 2026 -->
+            <article class="surface-card overflow-hidden" data-reveal>
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Visual Preview Panel -->
+                <div
+                  class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border-subtle bg-bg-main/80 p-6 flex flex-col justify-between"
+                >
+                  <div
+                    class="flex items-center justify-between font-mono text-xs text-text-secondary"
+                  >
+                    <span>CAPSTONE A26-CS288 · DATA SCIENCE</span>
+                    <span class="text-accent-secondary">FP-GROWTH</span>
+                  </div>
+
+                  <!-- Animated Lift Bar Preview -->
+                  <div
+                    class="my-6 rounded-lg border border-border-subtle bg-bg-card p-4 space-y-3"
+                  >
+                    <div
+                      class="flex items-center justify-between text-xs font-mono"
+                    >
+                      <span class="text-text-secondary"
+                        >Validated Association Rules</span
+                      >
+                      <span class="text-accent-secondary">Lift &gt; 1.0</span>
+                    </div>
+
+                    <div class="space-y-2 font-mono text-xs">
+                      <div>
+                        <div class="flex justify-between text-text-main mb-1">
+                          <span>Crochet Flower + Gift Set</span>
+                          <span class="text-accent-secondary">Lift 3.34</span>
+                        </div>
+                        <div
+                          class="h-1.5 w-full rounded bg-bg-secondary overflow-hidden"
+                        >
+                          <div
+                            class="lift-bar-animated h-1.5 rounded bg-accent-secondary"
+                            style="width: 88%"
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex justify-between text-text-main mb-1">
+                          <span>Gift Set + Mini Wallet</span>
+                          <span class="text-accent-secondary">Lift 2.72</span>
+                        </div>
+                        <div
+                          class="h-1.5 w-full rounded bg-bg-secondary overflow-hidden"
+                        >
+                          <div
+                            class="lift-bar-animated h-1.5 rounded bg-accent-secondary/80"
+                            style="width: 72%"
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex justify-between text-text-main mb-1">
+                          <span>Pouch Custom + Tote Bag</span>
+                          <span class="text-accent-secondary">Lift 1.67</span>
+                        </div>
+                        <div
+                          class="h-1.5 w-full rounded bg-bg-secondary overflow-hidden"
+                        >
+                          <div
+                            class="lift-bar-animated h-1.5 rounded bg-accent-primary"
+                            style="width: 48%"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="font-mono text-[11px] text-text-secondary pt-1">
+                      Scope: 2,400 simulated orders · 8 Parent SKUs (25
+                      variations)
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">FP-Growth</span>
+                    <span class="tech-badge">Streamlit</span>
+                    <span class="tech-badge">Relational Schema</span>
+                  </div>
+                </div>
+
+                <!-- Project Narrative & Placeholders -->
+                <div
+                  class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6"
+                >
+                  <div class="space-y-4">
+                    <div>
+                      <span
+                        class="font-mono text-xs uppercase tracking-wider text-accent-secondary"
+                      >
+                        Data Science &amp; Business Intelligence — Dicoding ASAH
+                        2026 Capstone
+                      </span>
+                      <h3
+                        class="font-display text-2xl font-bold text-text-main mt-1"
+                      >
+                        KriyaTrack — MSME Business &amp; AI Monitoring Dashboard
+                      </h3>
+                    </div>
+
+                    <div
+                      class="space-y-2.5 text-sm text-text-secondary leading-relaxed"
+                    >
+                      <p>
+                        <strong class="font-medium text-text-main"
+                          >Problem Statement:</strong
+                        >
+                        Handmade fashion and accessories MSME
+                        <code class="font-mono text-xs text-text-main"
+                          >chiessewby</code
+                        >
+                        relied on manual handwritten records for its Open
+                        Pre-Order (PO) workflow, creating bottlenecks in
+                        production recap, SKU revenue visibility, and
+                        data-driven product bundling.
+                      </p>
+                      <p>
+                        <strong class="font-medium text-text-main"
+                          >Key Analytical Findings (24-Month Simulated
+                          Dataset):</strong
+                        >
+                        Across 2,400 simulated orders (1,037 customers, 8 parent
+                        SKUs / 25 variations), fast-moving accessories (<code
+                          class="font-mono text-xs text-text-main"
+                          >CSW-KC03</code
+                        >,
+                        <code class="font-mono text-xs text-text-main"
+                          >CSW-SC05</code
+                        >,
+                        <code class="font-mono text-xs text-text-main"
+                          >CSW-PS04</code
+                        >) drove unit volume while
+                        <code class="font-mono text-xs text-text-main"
+                          >Tote Bag (CSW-TB01)</code
+                        >
+                        and
+                        <code class="font-mono text-xs text-text-main"
+                          >Gift Set (CSW-GS08)</code
+                        >
+                        anchored net revenue and AOV. FP-Growth extracted 6
+                        validated bundling rules (<code
+                          class="font-mono text-xs text-text-main"
+                          >Lift &gt; 1.0</code
+                        >), led by
+                        <code class="font-mono text-xs text-text-main"
+                          >Crochet Flower + Gift Set</code
+                        >
+                        (Lift 3.34, 58.69% confidence), paired with a 6-month AI
+                        revenue forecast (±8% band) and self-service CSV/Excel
+                        upload.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Verified Placeholder Links Until Provided -->
+                  <div
+                    class="flex flex-wrap items-center gap-3 pt-2 border-t border-border-subtle/70"
+                  >
+                    <span
+                      aria-disabled="true"
+                      class="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary/60 px-4 py-2 font-mono text-xs text-text-secondary cursor-not-allowed"
+                    >
+                      GitHub Repository — Pending Link
+                    </span>
+                    <span
+                      aria-disabled="true"
+                      class="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary/60 px-4 py-2 font-mono text-xs text-text-secondary cursor-not-allowed"
+                    >
+                      Live Demo — Pending Link
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== F. EXPERIENCE & EDUCATION ==================== -->
+      <section
+        id="experience"
+        class="border-t border-border-subtle/70 py-16 sm:py-24"
+      >
+        <div class="section-container">
+          <div class="mb-12" data-reveal>
+            <span class="section-kicker">Experience &amp; Education</span>
+            <h2 class="section-title">Academic &amp; Practical Journey</h2>
+          </div>
+
+          <div
+            class="relative border-l border-border-subtle ml-3 sm:ml-4 space-y-10 pl-7 sm:pl-9"
+          >
+            <!-- Item 1 -->
+            <div class="relative" data-reveal>
+              <span
+                aria-hidden="true"
+                class="absolute -left-[35px] sm:-left-[43px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent-secondary bg-bg-main"
+              ></span>
+              <div class="surface-card p-6">
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2"
+                >
+                  <h3 class="font-display text-lg font-semibold text-text-main">
+                    Dicoding ASAH 2026 — Data Science Specialist
+                  </h3>
+                  <span class="font-mono text-xs text-accent-secondary"
+                    >2026</span
+                  >
+                </div>
+                <p class="text-sm font-medium text-text-secondary mb-3">
+                  Dicoding &times; GoTo Group · Data Science Specialist Learning
+                  Path
+                </p>
+                <p class="text-sm text-text-secondary leading-relaxed">
+                  Completed structured training in Python programming, SQL,
+                  statistics and mathematics for data science, exploratory data
+                  analysis, visualization, and machine learning. Contributed as
+                  Data Science track member (<code
+                    class="font-mono text-xs text-text-main"
+                    >Team A26-CS288</code
+                  >) on the KriyaTrack MSME analytics capstone.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="relative" data-reveal>
+              <span
+                aria-hidden="true"
+                class="absolute -left-[35px] sm:-left-[43px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent-secondary bg-bg-main"
+              ></span>
+              <div class="surface-card p-6">
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2"
+                >
+                  <h3 class="font-display text-lg font-semibold text-text-main">
+                    Teaching Assistant / Asisten Praktikum
+                  </h3>
+                  <span class="font-mono text-xs text-accent-secondary"
+                    >2025 – 2026</span
+                  >
+                </div>
+                <p class="text-sm font-medium text-text-secondary mb-3">
+                  Universitas Mulawarman · Laboratory Practicum Instruction
+                </p>
+                <p class="text-sm text-text-secondary leading-relaxed">
+                  Supported lecturers during practical sessions in Data
+                  Structures, Database Management, and Algorithms &amp;
+                  Programming—guiding students through Python, Object-Oriented
+                  Programming, Linked Lists, Circular Linked Lists, sorting
+                  algorithms, and SQL/database concepts.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="relative" data-reveal>
+              <span
+                aria-hidden="true"
+                class="absolute -left-[35px] sm:-left-[43px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-border-subtle bg-bg-main"
+              ></span>
+              <div class="surface-card p-6">
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2"
+                >
+                  <h3 class="font-display text-lg font-semibold text-text-main">
+                    S1 Pendidikan Komputer (Computer Science Education)
+                  </h3>
+                  <span class="font-mono text-xs text-text-secondary"
+                    >2024 – Present</span
+                  >
+                </div>
+                <p class="text-sm font-medium text-text-secondary mb-3">
+                  Universitas Mulawarman · Samarinda (GPA: 3.84 / 4.00)
+                </p>
+                <p class="text-sm text-text-secondary leading-relaxed">
+                  Pursuing an undergraduate degree in Computer Education with
+                  coursework spanning programming fundamentals, database
+                  management, data analytics, software engineering, and
+                  educational technology design.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== G. CERTIFICATES ==================== -->
+      <section
+        id="certificates"
+        class="border-t border-border-subtle/70 bg-bg-secondary/60 py-16 sm:py-24"
+      >
+        <div class="section-container">
+          <div class="mb-12" data-reveal>
+            <span class="section-kicker">Certificates</span>
+            <h2 class="section-title">Verified Credentials</h2>
+            <p class="mt-2 max-w-2xl text-sm sm:text-base text-text-secondary">
+              Completed Dicoding Academy competency certifications in Data
+              Science, Data Analysis, Machine Learning, SQL, Python, and Cloud
+              fundamentals.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Cert 1 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>21 Oct 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Matematika untuk Data Science
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/53XEMQEE9PRN"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 2 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>20 Oct 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Fundamental Analisis Data
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/1OP87WGV8ZQK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 3 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>12 Oct 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Machine Learning untuk Pemula
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/07Z6Q07ORZQR"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 4 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>29 Sep 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Analisis Data untuk Pemula
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/L4PQWQ2V4PO1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 5 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>04 Sep 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Memulai Pemrograman dengan Python
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/MRZMVD263ZYQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 6 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>04 Sep 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Dasar Cloud dan Gen AI di AWS
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/JLX1KGM7JP72"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 7 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>29 Aug 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Dasar Structured Query Language (SQL)
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/MEPJME5GLP3V"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 8 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>28 Aug 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Dasar Visualisasi Data
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/GRX50K53YZ0M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Cert 9 -->
+            <article
+              class="surface-card p-6 flex flex-col justify-between gap-5"
+              data-reveal
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between gap-2 font-mono text-xs text-text-secondary mb-3"
+                >
+                  <span class="text-accent-secondary">Dicoding Academy</span>
+                  <span>25 Aug 2026</span>
+                </div>
+                <h3
+                  class="font-display text-base font-semibold text-text-main leading-snug"
+                >
+                  Belajar Dasar Data Science
+                </h3>
+              </div>
+              <a
+                href="https://www.dicoding.com/certificates/MRZMVKNNLZYQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2 text-xs font-medium text-text-main hover:border-accent-secondary hover:bg-accent-primary/20 transition-colors"
+              >
+                <span>Verify Certificate</span>
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== H. CONTACT SECTION ==================== -->
+      <section
+        id="contact"
+        class="border-t border-border-subtle/70 py-16 sm:py-24"
+      >
+        <div class="section-container">
+          <div class="surface-card p-8 sm:p-12" data-reveal>
+            <div class="max-w-2xl space-y-4">
+              <span class="section-kicker">Contact</span>
+              <h2 class="section-title">
+                Let’s Discuss Data &amp; Opportunities
+              </h2>
+              <p
+                class="text-sm sm:text-base text-text-secondary leading-relaxed"
+              >
+                Interested in collaborating on data analytics, machine learning
+                projects, or junior data roles? Reach out directly via email or
+                connect through LinkedIn and GitHub.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="mailto:muhammadfajriansyah0206@gmail.com"
+                data-magnetic
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-accent-primary px-6 py-3 text-sm font-medium text-text-main hover:bg-accent-secondary transition-colors"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                <span>muhammadfajriansyah0206@gmail.com</span>
+              </a>
+
+              <button
+                id="copy-email-btn"
+                type="button"
+                data-email="muhammadfajriansyah0206@gmail.com"
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-4 py-3 font-mono text-xs text-text-main hover:border-accent-secondary transition-colors"
+              >
+                <span id="copy-email-label">Copy Email</span>
+              </button>
+
+              <a
+                href="https://www.linkedin.com/in/muhammad-fajriansyah-al-amin-1297b3367/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-5 py-3 text-sm font-medium text-text-main hover:border-accent-secondary transition-colors"
+              >
+                <span>LinkedIn Profile</span>
+              </a>
+
+              <a
+                href="https://github.com/Muhammad-Fajriansyah-Al-Amin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-5 py-3 text-sm font-medium text-text-main hover:border-accent-secondary transition-colors"
+              >
+                <span>GitHub Profile</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer
+      class="relative z-10 border-t border-border-subtle/80 bg-bg-main py-8"
+    >
+      <div
+        class="section-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-secondary"
+      >
+        <p>&copy; 2026 Muhammad Fajriansyah Al Amin. All rights reserved.</p>
+        <p class="font-mono">Built with HTML5, Tailwind CSS &amp; p5.js</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "muhammad-portfolio",
+  "version": "1.0.0",
+  "description": "Personal Portfolio of Muhammad Fajriansyah Al Amin — Junior Data Scientist & Data Analyst",
+  "private": true,
+  "scripts": {
+    "sync:vendor": "node scripts/build-assets.js --vendor-only",
+    "dev": "npm run sync:vendor && npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/styles.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "build:assets": "node scripts/build-assets.js",
+    "build": "npm run build:css && npm run build:assets",
+    "test:audit": "npm run build && node scripts/audit-build.js",
+    "preview": "npx serve dist"
+  },
+  "dependencies": {
+    "p5": "^1.11.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
